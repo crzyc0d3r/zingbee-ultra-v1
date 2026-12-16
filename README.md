@@ -56,31 +56,7 @@ but fully-formed database. See [Database setup](#4-database-setup).
 
 ## Architecture
 
-```
-ZingBee Ultra
-|
-|-- Frontend Tier (Next.js 16 + Radix UI + Tailwind CSS)
-|   |-- Academy Tutor     (port 3001) -- Student learning platform
-|   |-- Red Team Studio   (port 3000) -- Safety evaluation & curriculum tools
-|   |-- Admin Dashboard   (port 3002) -- Monitoring & management
-|
-|-- API Layer (FastAPI @ port 9000)
-|   |-- Route modules (students, assessments, curriculum, quests, eval, ...)
-|   |-- Session Engine v6 (state machine for tutoring sessions)
-|   |-- Classifier + Assessor (two-stage student response analysis)
-|   |-- Prompt Engine (template rendering per state/phase)
-|   |-- Auth system (bcrypt + 30-day session tokens)
-|   |-- LiveKit voice agent (Realtime API bridge)
-|
-|-- Data Tier
-|   |-- PostgreSQL 16+ / TimescaleDB (database: zingbee-ultra)
-|   |-- Generated media (image-generation API output)
-|
-|-- Local orchestration (pipelines/)
-    |-- docker-compose.yml -- PostgreSQL + API + 3 clients + Caddy
-    |-- Caddyfile          -- local subdomain routing
-    |-- livekit.yaml       -- LiveKit voice server config
-```
+![Tutoring clients, FastAPI services, data stores and local orchestration.](docs/architecture.svg)
 
 **Request flow:** Browser → Caddy (subdomain routing) → Next.js client *or* FastAPI API → PostgreSQL
 
@@ -136,7 +112,7 @@ zingbee-ultra/
 ### Prerequisites
 
 - Docker & Docker Compose
-- Node.js 20+
+- Node.js 20.9+ for the Academy client
 - Python 3.12+
 - PostgreSQL 16+ (or use the bundled Docker service)
 
@@ -184,41 +160,53 @@ Generate your own key/secret pair, substitute both, and mirror them into `LIVEKI
 
 ### 3. Start the stack
 
-```bash
-./run-dev.sh              # PostgreSQL + API + LiveKit agent + all 3 clients
-./run-dev.sh api          # API only
-./run-dev.sh academy # One client only
-./run-dev.sh stop         # Stop everything
-```
-
-Or with Docker Compose directly:
+For a first run, follow [Database setup](#4-database-setup) before starting
+the API. From the repository root, install the API dependencies in a Python
+virtual environment.
 
 ```bash
-docker compose -f pipelines/docker-compose.yml up
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r api/requirements.txt
 ```
+
+Choose **one** launch mode from the table below.
+
+| Command | Services |
+| --- | --- |
+| `./run-dev.sh` | PostgreSQL, API, LiveKit agent and all three clients |
+| `./run-dev.sh api` | API with database startup and restore checks |
+| `./run-dev.sh academy` | Academy client only |
+
+Run `./run-dev.sh stop` when finished.
+
+The [Compose file](pipelines/docker-compose.yml) uses root-relative paths for
+the API and client builds. When starting those services directly from the
+repository root, use `docker compose --project-directory . -f pipelines/docker-compose.yml`
+as the command prefix. The optional Caddy service expects `./Caddyfile`,
+which lives in `pipelines/` in this checkout. Use the published localhost ports
+unless you have configured the matching Caddy mount.
 
 ### 4. Database setup
 
-Create the database and apply the schema, then the migrations:
+For a **new local development database**, confirm the PostgreSQL host and
+port first. The following example assumes a local PostgreSQL server with
+`pg_trgm`, `pgcrypto` and `uuid-ossp` available. If the database already
+exists, skip `createdb`. Apply the base schema only to an empty database.
 
 ```bash
-createdb zingbee-ultra
-
-# 1. Base schema — 35 tables, 33 foreign keys, 1 view. No data.
-psql -d zingbee-ultra -v ON_ERROR_STOP=1 -f db/schema.sql
-
-# 2. Migrations — all idempotent, safe to re-run in any order
-for f in db/migrations/00*.sql db/0*.sql db/migrate-*.sql; do
-  psql -d zingbee-ultra -v ON_ERROR_STOP=1 -f "$f"
-done
+createdb -h localhost -U postgres zingbee-ultra
+psql -h localhost -U postgres -d zingbee-ultra -v ON_ERROR_STOP=1 -f db/schema.sql
 ```
 
-`db/schema.sql` already contains everything the numbered `db/0XX_*.sql` migrations create, so
-those are no-ops on a fresh install. `db/migrations/001`–`003` do add new objects: the
-`prompt_overrides` table and the isolated `quests` schema. Required extensions are
-`pg_trgm`, `pgcrypto` and `uuid-ossp`.
+The base schema defines 30 tables in `public`. Apply the numbered files
+in `db/migrations/` in order, then the numbered migrations in `db/` as
+described in [the schema](db/schema.sql). Migration `001` adds
+`prompt_overrides`. Migration `002` removes duplicate active overrides before
+adding unique indexes. Migration `003` adds four tables in `quest_projects`.
+Review each migration and back up any existing data before applying changes.
 
-The schema and every diagram are documented in
+The post-migration schema and its diagrams are documented in
 [`docs/database-schema.md`](docs/database-schema.md).
 
 The database now has structure but no content — no curriculum, no prompt templates, no tutor
@@ -227,17 +215,18 @@ personas. The tutoring engine renders its prompts from a `prompt_registry` store
 `scripts/apply_*_prompts.py` helpers show the expected shape.
 
 `run-dev.sh` also looks for a `db/*backup*.sql` file to restore. None is included here — the
-script detects that, prints a notice, and applies the migrations only. If you supply your own
+script prints a notice and attempts only the `db/0*.sql` files. It does not initialize
+`db/schema.sql` or apply the three files under `db/migrations/`. If you supply your own
 dump, restore behaviour is controlled by `RESTORE_DB`:
 
 | Value | Behaviour |
 |---|---|
 | `auto` (default) | Restore only if the database is empty; keep existing data |
 | `force` | Drop the schema and reload from the newest `db/` backup |
-| `skip` | Never drop/restore; only apply idempotent migrations |
+| `skip` | Skip the restore and run the numbered `db/0*.sql` files |
 
 Migration conventions and the `prompt_overrides` scoping rules are documented in
-`db/migrations/README.md`.
+[the migration guide](db/migrations/README.md).
 
 ### Local URLs
 
@@ -258,7 +247,7 @@ All clients use **Next.js 16**, **Radix UI**, **Tailwind CSS**, and **TypeScript
 
 ### Academy Tutor (`clients/academy/` — port 3001)
 
-Student-facing learning platform with tutoring, assessment, and quest systems.
+The [Academy client](clients/academy/README.md) provides tutoring, assessments and quests.
 Features multi-language i18n, the Vercel AI SDK, and React Hook Form.
 
 | Route | Purpose |
@@ -271,7 +260,7 @@ Features multi-language i18n, the Vercel AI SDK, and React Hook Form.
 | `/tutors/subject-room` | Subject-specific pages |
 | `/tutors/themes` | Curriculum theme browser |
 | `/quests/my-projects` | Student quest projects |
-| `/quests/[id]/chat` | Project chat |
+| `/quests/my-projects/[id]/chat` | Project chat |
 | `/quests/achievements` | Achievement tracking |
 | `/login` | Authentication |
 
@@ -350,7 +339,7 @@ PostgreSQL 16+. IDs are UUIDs (`gen_random_uuid`); timestamps are UTC with timez
 
 > **Full reference:** [`docs/database-schema.md`](docs/database-schema.md) has entity-relationship
 > diagrams (whole-system and per-domain) plus every column, type, default, key and index for all
-> 35 tables. The executable schema is [`db/schema.sql`](db/schema.sql). What follows is a summary
+> 35 tables after migrations. Start with [`db/schema.sql`](db/schema.sql). What follows is a summary
 > of the tables you will touch most.
 
 ### Users and students
@@ -417,20 +406,9 @@ Tutor identity lives entirely inside the `persona` JSONB column — there is no 
 
 ### Hierarchy
 
-```
-Subject
-  |-- Phase (1-5, with age ranges)
-       |-- Theme (name acts as the guiding question; has a tutor assignment)
-            |-- Capsule (ordered learning unit)
-                 |-- Fact (ordered knowledge item)
-                      |-- Vocabulary        (term/definition pairs)
-                      |-- Processes         (learning/cognitive processes)
-                      |-- Applications      (real-world uses)
-                      |-- Micro-Checks      (formative assessment questions)
-                      |-- Misconceptions    (common errors + corrections)
-                      |-- Evidence          (observable mastery indicators)
-                      |-- Stretch Questions (extension/challenge content)
-```
+![The curriculum hierarchy from subjects to enriched facts.](docs/curriculum.svg)
+
+A theme pairs a guiding question with a tutor. Each capsule orders its facts. The seven enrichments cover definitions, learning processes, applications, formative checks, misconceptions and corrections, evidence of mastery, and extension questions.
 
 ### Subjects and tutors
 
@@ -513,29 +491,7 @@ Session-start contract validation is controlled by `SM_CONTRACT_VALIDATION` in `
 
 ### High-level flow
 
-```
-Session Start
-  |
-  v
-[RECALL] (optional, returning students only)
-  |
-  v
-For each BATCH (max 5 facts per batch):
-  |   For each FACT in batch:
-  |     [TEACH] --> [TRY]
-  |        ^           |
-  |        |- reteach -|   (on confusion / incorrect)
-  v
-[CHECK] (all facts in batch)
-  |-- all passed --> next batch or EVIDENCE
-  |-- failures  --> [CHECK_REMEDIATION] --> re-CHECK failed facts
-  v
-[EVIDENCE COLLECT] (all facts)
-  |-- all passed --> CAPSULE_COMPLETE
-  |-- failures  --> [EVIDENCE REMEDIATION] --> [EVIDENCE RETRY]
-  v
-[CAPSULE_COMPLETE]
-```
+![Teaching and assessment through recall, practice, batch checks, remediation and evidence collection.](docs/session.svg)
 
 ### Phases
 

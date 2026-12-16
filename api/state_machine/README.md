@@ -9,10 +9,9 @@ transition (action + destination phase) each one triggers under each condition.
 
 This contract is the source of truth for:
 
-- **Shape tests** (`api/tests/test_state_machine_contract.py`) — verifies the JSON
-  is structurally valid on every CI run.
-- **Behavioral golden tests** (Task 4) — drives the real engine against each row and
-  asserts the engine produces the expected `action` and `new_phase`.
+- **Shape tests** in `api/tests/test_state_machine_contract.py` check the JSON structure.
+- **Behavioral tests** in the same file exercise the real engine and check
+  the expected `action` and `new_phase` for covered rows.
 - **Engine startup validation** (Phase 3a / ADO-87, **live**) — `SessionEngine`
   validates against this file at session start via
   `validate_against_contract()` and refuses to start a session if its
@@ -73,8 +72,10 @@ Whenever a behavioral change is made to `session_engine.py`:
 }
 ```
 
-4. Run `pytest api/tests/test_state_machine_contract.py -v` to verify shape.
-5. Run the full behavioral test suite (Task 4) to verify the engine still matches.
+4. From the repository root, run `python -m pytest api/tests/test_state_machine_contract.py -v`
+   to check the shape and the behavior of the engine.
+5. Run `python -m pytest api/tests/test_state_machine_startup_validation.py -v`
+   to check how the engine handles a missing or inconsistent contract.
 
 ---
 
@@ -96,11 +97,13 @@ are now in sync for these rows.
 
 ## Loader API
 
+Run this example with `api/` as the working directory.
+
 ```python
 from state_machine import loader
 
 c = loader.load_contract()          # loads zsm-v006.json from this directory
-c = loader.load_contract("/path")   # loads from explicit path
+# To load a different contract, pass its JSON file path to load_contract().
 
 rows = loader.transitions(c)        # list[dict] — all transition rows
 tax  = loader.taxonomy(c)           # {"all_types": [...], "valid_per_phase": {...}}
