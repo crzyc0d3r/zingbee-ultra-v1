@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="735" height="1147" viewBox="0 0 735 1147" role="img" aria-labelledby="title description">
+  <title id="title">Teaching and assessment through recall, practice, batch checks, remediation and evidence collection.</title>
+  <desc id="description">Session start → Optional recall (Returning student). Session start → Select up to five facts (New session). Optional recall → Select up to five facts. Select up to five facts → Teach one fact. Teach one fact → Try it with feedback. Try it with feedback → Teach one fact (Confusion or mistake). Try it with feedback → Teach one fact (Next fact). Try it with feedback → Check every fact in the batch (Batch complete). Check every fact in the batch → Targeted reteaching (Missed facts). Targeted reteaching → Check every fact in the batch (Retry missed facts). Check every fact in the batch → Select up to five facts (More batches). Check every fact in the batch → Collect evidence for all facts (All batches passed). Collect evidence for all facts → Evidence remediation (Missed facts). Evidence remediation → Collect evidence for all facts (Retry). Collect evidence for all facts → Capsule complete (All passed).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-join" class="glyph"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="38" cy="8" r="5"/><path d="M10 13c0 12 14 7 14 22m14-22c0 12-14 7-14 22"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-send" class="glyph"><path d="M3 20 44 5 30 44l-9-16ZM21 28 44 5M21 28l-4 12 9-5"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="733" height="1145" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M202.52,68.18 C194.55,74.64 187.53,82.2 182.5,91.01 174.34,105.29 175.18,122.59 179.29,138.43" class="edge-bg"/><path d="M202.52,68.18 C194.55,74.64 187.53,82.2 182.5,91.01 174.34,105.29 175.18,122.59 179.29,138.43" class="edge"/><polygon class="arrow" points="182.68,137.2 182.39,148.11 175.81,139.4"/></g>
+    <g class="gray"><path d="M336.63,68.36 C343.82,74.92 350.15,82.47 354.5,91.01 381.8,144.62 349.67,211.48 320.97,254.92" class="edge-bg"/><path d="M336.63,68.36 C343.82,74.92 350.15,82.47 354.5,91.01 381.8,144.62 349.67,211.48 320.97,254.92" class="edge"/><polygon class="arrow" points="324.04,256.82 315.24,263.28 318.09,252.75"/></g>
+    <g class="gray"><path d="M225.84,220.3 C234.25,231.35 243.75,243.83 252.69,255.59" class="edge-bg"/><path d="M225.84,220.3 C234.25,231.35 243.75,243.83 252.69,255.59" class="edge"/><polygon class="arrow" points="255.29,253.05 258.66,263.43 249.56,257.42"/></g>
+    <g class="gray"><path d="M254.39,335.3 C243.4,346.69 230.94,359.61 219.3,371.67" class="edge-bg"/><path d="M254.39,335.3 C243.4,346.69 230.94,359.61 219.3,371.67" class="edge"/><polygon class="arrow" points="222.24,373.81 212.49,378.73 217.05,368.81"/></g>
+    <g class="gray"><path d="M93.28,450.22 C85.06,456.61 77.81,464.14 72.5,473 59.01,495.49 62.15,507.91 72.5,532 74.28,536.15 76.54,540.14 79.13,543.94" class="edge-bg"/><path d="M93.28,450.22 C85.06,456.61 77.81,464.14 72.5,473 59.01,495.49 62.15,507.91 72.5,532 74.28,536.15 76.54,540.14 79.13,543.94" class="edge"/><polygon class="arrow" points="81.7,541.38 85.29,551.68 76.06,545.87"/></g>
+    <g class="gray"><path d="M108.72,554.57 C104.91,547.41 101.54,539.68 99.5,532 92.77,506.66 87.53,496.33 99.5,473 101.78,468.56 104.58,464.4 107.77,460.51" class="edge-bg"/><path d="M108.72,554.57 C104.91,547.41 101.54,539.68 99.5,532 92.77,506.66 87.53,496.33 99.5,473 101.78,468.56 104.58,464.4 107.77,460.51" class="edge"/><polygon class="arrow" points="105.16,458.02 114.89,453.08 110.36,463.01"/></g>
+    <g class="gray"><path d="M211.3,554.62 C219.31,548.24 226.37,540.75 231.5,532 244.76,509.38 241.31,497.32 231.5,473 229.91,469.06 227.89,465.24 225.58,461.57" class="edge-bg"/><path d="M211.3,554.62 C219.31,548.24 226.37,540.75 231.5,532 244.76,509.38 241.31,497.32 231.5,473 229.91,469.06 227.89,465.24 225.58,461.57" class="edge"/><polygon class="arrow" points="222.89,464 219.67,453.57 228.69,459.72"/></g>
+    <g class="gray"><path d="M156.67,623.41 C172.53,644.47 193.28,672.02 210.94,695.46" class="edge-bg"/><path d="M156.67,623.41 C172.53,644.47 193.28,672.02 210.94,695.46" class="edge"/><polygon class="arrow" points="213.64,693.06 216.96,703.45 207.88,697.39"/></g>
+    <g class="gray"><path d="M111.63,783.25 C103.14,789.66 95.58,797.18 89.5,806 78.65,821.73 82.84,841.12 91.52,858.49" class="edge-bg"/><path d="M111.63,783.25 C103.14,789.66 95.58,797.18 89.5,806 78.65,821.73 82.84,841.12 91.52,858.49" class="edge"/><polygon class="arrow" points="94.57,856.55 96.54,867.28 88.3,860.12"/></g>
+    <g class="gray"><path d="M188.56,870.72 C198.98,863.05 208.86,854.12 216.5,844 226.92,830.21 233.9,812.82 238.54,796.53" class="edge-bg"/><path d="M188.56,870.72 C198.98,863.05 208.86,854.12 216.5,844 226.92,830.21 233.9,812.82 238.54,796.53" class="edge"/><polygon class="arrow" points="234.92,796.13 240.95,787.03 241.91,797.9"/></g>
+    <g class="gray"><path d="M335.69,706.7 C343.51,700.21 350.39,692.69 355.5,684 419.14,575.83 353.68,422.89 313.27,347.56" class="edge-bg"/><path d="M335.69,706.7 C343.51,700.21 350.39,692.69 355.5,684 419.14,575.83 353.68,422.89 313.27,347.56" class="edge"/><polygon class="arrow" points="310.22,349.5 308.43,338.74 316.54,346.04"/></g>
+    <g class="gray"><path d="M381.45,783.46 C392.39,789.84 402.63,797.3 411.5,806 424.49,818.74 433.12,836.43 438.83,853.27" class="edge-bg"/><path d="M381.45,783.46 C392.39,789.84 402.63,797.3 411.5,806 424.49,818.74 433.12,836.43 438.83,853.27" class="edge"/><polygon class="arrow" points="442.25,852.12 441.75,863.02 435.34,854.19"/></g>
+    <g class="gray"><path d="M313.63,943.25 C305.14,949.67 297.58,957.19 291.5,966 282.18,979.51 280.34,996.91 281.53,1013.06" class="edge-bg"/><path d="M313.63,943.25 C305.14,949.67 297.58,957.19 291.5,966 282.18,979.51 280.34,996.91 281.53,1013.06" class="edge"/><polygon class="arrow" points="285.06,1012.22 282.77,1022.89 277.91,1013.12"/></g>
+    <g class="gray"><path d="M391.08,1026.53 C401.24,1020.2 410.68,1012.75 418.5,1004 430.21,990.91 437.49,973.39 442.03,956.79" class="edge-bg"/><path d="M391.08,1026.53 C401.24,1020.2 410.68,1012.75 418.5,1004 430.21,990.91 437.49,973.39 442.03,956.79" class="edge"/><polygon class="arrow" points="438.46,956.22 444.33,947.01 445.48,957.87"/></g>
+    <g class="gray"><path d="M504.43,943.19 C512.47,950.16 520.16,957.84 526.5,966 537.42,980.07 546.06,997.49 552.54,1013.49" class="edge-bg"/><path d="M504.43,943.19 C512.47,950.16 520.16,957.84 526.5,966 537.42,980.07 546.06,997.49 552.54,1013.49" class="edge"/><polygon class="arrow" points="555.8,1011.92 556.08,1022.82 549.06,1014.47"/></g>
+    <g class="ink"><rect class="node" x="185" y="0" width="185" height="68" rx="14"/><circle class="well" cx="216" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(202.8,20.8) scale(.55)"/><text x="298.5" y="40" class="main">Session start</text></g>
+    <g class="blue"><rect class="node" x="99" y="152.01" width="203" height="68" rx="14"/><circle class="well" cx="130" cy="186.01" r="20"/><use xlink:href="#i-send" transform="translate(116.8,172.81) scale(.55)"/><text x="221.5" y="192.01" class="main">Optional recall</text></g>
+    <g class="green"><rect class="node" x="155.5" y="267" width="262" height="68" rx="14"/><circle class="well" cx="186.5" cy="301" r="20"/><use xlink:href="#i-rank" transform="translate(173.3,287.8) scale(.55)"/><text x="307.5" y="307" class="main">Select up to five facts</text></g>
+    <g class="blue"><rect class="node" x="76" y="382" width="203" height="68" rx="14"/><circle class="well" cx="107" cy="416" r="20"/><use xlink:href="#i-stack" transform="translate(93.8,402.8) scale(.55)"/><text x="198.5" y="422" class="main">Teach one fact</text></g>
+    <g class="violet"><rect class="node" x="7.5" y="555" width="248" height="68" rx="14"/><circle class="well" cx="38.5" cy="589" r="20"/><use xlink:href="#i-loop" transform="translate(25.3,575.8) scale(.55)"/><text x="152.5" y="595" class="main">Try it with feedback</text></g>
+    <g class="violet"><rect class="node" x="111" y="707" width="273" height="76" rx="14"/><circle class="well" cx="142" cy="745" r="20"/><use xlink:href="#i-shield" transform="translate(128.8,731.8) scale(.55)"/><text x="268.5" y="739.5" class="main">Check every fact in the</text><text x="268.5" y="762.5" class="main">batch</text></g>
+    <g class="violet"><rect class="node" x="0" y="871" width="251" height="68" rx="14"/><circle class="well" cx="31" cy="905" r="20"/><use xlink:href="#i-target" transform="translate(17.8,891.8) scale(.55)"/><text x="146.5" y="911" class="main">Targeted reteaching</text></g>
+    <g class="green"><rect class="node" x="313" y="867" width="273" height="76" rx="14"/><circle class="well" cx="344" cy="905" r="20"/><use xlink:href="#i-join" transform="translate(330.8,891.8) scale(.55)"/><text x="470.5" y="899.5" class="main">Collect evidence for all</text><text x="470.5" y="922.5" class="main">facts</text></g>
+    <g class="violet"><rect class="node" x="160.5" y="1027" width="264" height="68" rx="14"/><circle class="well" cx="191.5" cy="1061" r="20"/><use xlink:href="#i-shield" transform="translate(178.3,1047.8) scale(.55)"/><text x="313.5" y="1067" class="main">Evidence remediation</text></g>
+    <g class="ink"><rect class="node" x="452" y="1027" width="231" height="68" rx="14"/><circle class="well" cx="483" cy="1061" r="20"/><use xlink:href="#i-check" transform="translate(469.8,1047.8) scale(.55)"/><text x="588.5" y="1067" class="main">Capsule complete</text></g>
+    <g class="gray"><rect class="pill" x="186.5" y="95.01" width="162" height="30" rx="10"/><text x="267.5" y="115.61" class="badge">Returning student</text></g>
+    <g class="gray"><rect class="pill" x="367.79" y="171.01" width="118" height="30" rx="10"/><text x="426.79" y="191.61" class="badge">New session</text></g>
+    <g class="gray"><rect class="pill" x="103.5" y="477" width="122" height="51" rx="10"/><text x="164.5" y="497.6" class="badge">Confusion or</text><text x="164.5" y="518.6" class="badge">mistake</text></g>
+    <g class="gray"><rect class="pill" x="244.2" y="487.5" width="93" height="30" rx="10"/><text x="290.7" y="508.1" class="badge">Next fact</text></g>
+    <g class="gray"><rect class="pill" x="203.89" y="650" width="142" height="30" rx="10"/><text x="274.89" y="670.6" class="badge">Batch complete</text></g>
+    <g class="gray"><rect class="pill" x="93.5" y="810" width="117" height="30" rx="10"/><text x="152" y="830.6" class="badge">Missed facts</text></g>
+    <g class="gray"><rect class="pill" x="239.34" y="810" width="162" height="30" rx="10"/><text x="320.34" y="830.6" class="badge">Retry missed facts</text></g>
+    <g class="gray"><rect class="pill" x="382.63" y="487.5" width="128" height="30" rx="10"/><text x="446.63" y="508.1" class="badge">More batches</text></g>
+    <g class="gray"><rect class="pill" x="438.41" y="810" width="164" height="30" rx="10"/><text x="520.41" y="830.6" class="badge">All batches passed</text></g>
+    <g class="gray"><rect class="pill" x="295.5" y="970" width="117" height="30" rx="10"/><text x="354" y="990.6" class="badge">Missed facts</text></g>
+    <g class="gray"><rect class="pill" x="442.62" y="970" width="63" height="30" rx="10"/><text x="474.12" y="990.6" class="badge">Retry</text></g>
+    <g class="gray"><rect class="pill" x="551.68" y="970" width="100" height="30" rx="10"/><text x="601.68" y="990.6" class="badge">All passed</text></g>
+  </g>
+</svg>

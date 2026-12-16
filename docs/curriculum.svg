@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="324" height="711" viewBox="0 0 324 711" role="img" aria-labelledby="title description">
+  <title id="title">The curriculum hierarchy from subjects to enriched facts.</title>
+  <desc id="description">Subject → Phase Age range and level. Phase Age range and level → Theme Guiding question. Theme Guiding question → Capsule. Capsule → Facts and enrichment Vocabulary, processes, applications, micro checks, misconceptions, evidence and stretch questions.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="322" height="709" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M136,68.26 C136,77.73 136,88.27 136,98.55" class="edge-bg"/><path d="M136,68.26 C136,77.73 136,88.27 136,98.55" class="edge"/><polygon class="arrow" points="139.61,98.54 136,108.84 132.4,98.54"/></g>
+    <g class="gray"><path d="M136,189.32 C136,198.96 136,209.5 136,219.72" class="edge-bg"/><path d="M136,189.32 C136,198.96 136,209.5 136,219.72" class="edge"/><polygon class="arrow" points="139.61,219.57 136,229.87 132.4,219.57"/></g>
+    <g class="gray"><path d="M136,310.34 C136,320.05 136,330.65 136,340.81" class="edge-bg"/><path d="M136,310.34 C136,320.05 136,330.65 136,340.81" class="edge"/><polygon class="arrow" points="139.61,340.49 136,350.79 132.4,340.49"/></g>
+    <g class="gray"><path d="M136,423.26 C136,432.35 136,442.71 136,453.6" class="edge-bg"/><path d="M136,423.26 C136,432.35 136,442.71 136,453.6" class="edge"/><polygon class="arrow" points="139.61,453.37 136,463.67 132.4,453.37"/></g>
+    <g class="ink"><rect class="node" x="63" y="0" width="146" height="68" rx="14"/><circle class="well" cx="94" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(80.8,20.8) scale(.55)"/><text x="157" y="40" class="main">Subject</text></g>
+    <g class="blue"><rect class="node" x="11.5" y="113" width="249" height="76" rx="14"/><circle class="well" cx="42.5" cy="151" r="20"/><use xlink:href="#i-stack" transform="translate(29.3,137.8) scale(.55)"/><text x="157" y="145.5" class="main">Phase</text><text x="157" y="168.5" class="sub">Age range and level</text></g>
+    <g class="blue"><rect class="node" x="23" y="234" width="226" height="76" rx="14"/><circle class="well" cx="54" cy="272" r="20"/><use xlink:href="#i-doc" transform="translate(40.8,258.8) scale(.55)"/><text x="157" y="266.5" class="main">Theme</text><text x="157" y="289.5" class="sub">Guiding question</text></g>
+    <g class="blue"><rect class="node" x="63" y="355" width="146" height="68" rx="14"/><circle class="well" cx="94" cy="389" r="20"/><use xlink:href="#i-stack" transform="translate(80.8,375.8) scale(.55)"/><text x="157" y="395" class="main">Capsule</text></g>
+    <g class="ink"><rect class="node" x="0" y="468" width="272" height="191" rx="14"/><circle class="well" cx="31" cy="563.5" r="20"/><use xlink:href="#i-check" transform="translate(17.8,550.3) scale(.55)"/><text x="157" y="500.5" class="main">Facts and enrichment</text><text x="157" y="523.5" class="sub">Vocabulary, processes,</text><text x="157" y="546.5" class="sub">applications,</text><text x="157" y="569.5" class="sub">micro checks,</text><text x="157" y="592.5" class="sub">misconceptions,</text><text x="157" y="615.5" class="sub">evidence and stretch</text><text x="157" y="638.5" class="sub">questions</text></g>
+  </g>
+</svg>

@@ -1,13 +1,13 @@
-# ZingBee Ultra — documentation layout
+# ZingBee Ultra documentation
 
-| Folder | Holds |
-|---|---|
-| `design/` | design specs, date-stamped `YYYY-MM-DD-topic.md` |
-| `plans/` | implementation plans, date-stamped (task-by-task) |
-| `contracts/` | `REGISTRY.md` (the index of system contracts) + contract docs |
-| `architecture/` | living architecture references |
-| `legal/`, `icons/` | unchanged |
+| Location | Contents |
+| --- | --- |
+| [Database schema](database-schema.md) | Table definitions, relationships and schema diagrams |
+| [Tutors](tutors.md) | Tutor reference |
+| [Contracts](contracts/REGISTRY.md) | Index of system contracts |
+| [Design](design/) | Dated design specifications |
+| [Plans](plans/) | Implementation plans |
+| [Icons](icons/) and [legal](legal/) | Interface assets and legal materials |
 
-**Rule:** load-bearing, machine-readable contract *data* (files code reads at
-runtime) lives WITH the code that consumes it (e.g. `api/state_machine/`), NOT
-in `docs/`. `docs/` holds human prose.
+Machine-readable contracts live alongside the code that consumes them.
+For the session engine, see the [state machine contract](../api/state_machine/README.md).

@@ -1,56 +1,27 @@
-# Database Migrations
+# Database migrations
 
-## Execution (M-9)
+These SQL files extend the [base schema](../schema.sql). The repository
+has no automated migration runner. Review the scripts, confirm the target
+host and database, and back up existing data before making changes.
+For local setup, see [the database instructions](../../README.md#4-database-setup).
 
-Migrations are plain SQL files. Run them manually against the production database before
-deploying API changes that depend on them. There is no automated migration runner — Alembic
-or a similar tool is on the long-term roadmap.
+## Apply migrations in order
 
-**Standard procedure:**
+| File | Effect |
+| --- | --- |
+| [001_prompt_overrides.sql](001_prompt_overrides.sql) | Creates the `prompt_overrides` table for scoped tuning |
+| [002_prompt_overrides_unique.sql](002_prompt_overrides_unique.sql) | Removes duplicate active rows, keeping the latest by `updated_at`, then adds partial unique indexes for concurrent upserts |
+| [003_quest_projects_schema.sql](003_quest_projects_schema.sql) | Creates the `quest_projects` schema, four project and chat tables, and their lookup indexes |
 
-```bash
-# 1. Take a DB backup first (use the daily snapshot)
-# 2. Connect to the database
-psql -h <host> -U postgres -d zingbee-ultra
+Apply `001` before `002`. For installs that already have the table,
+check for duplicate active overrides before running `002`.
 
-# 3. Run the migration
-\i db/migrations/002_prompt_overrides_unique.sql
+The Quests tables are `quest_projects.projects`, `quest_projects.chat_sessions`,
+`quest_projects.chat_messages` and `quest_projects.project_files`. They
+store student, quest, subject and theme identifiers without foreign keys
+into `public`. The `public.quests` table belongs to the base schema.
 
-# 4. Verify
-\d prompt_overrides
-```
-
-**Required before deploying the image-eval-loop branch:**
-
-| Migration | Required for |
-|-----------|-------------|
-| `001_prompt_overrides.sql` | `prompt_overrides` table (distillation prompt optimizer) |
-| `002_prompt_overrides_unique.sql` | UNIQUE partial indexes on `prompt_overrides` (concurrent-safe upsert, H-7) |
-
-Run them in order on any fresh environment. On existing installs that already ran `001`,
-only `002` is needed.
-
-**Required before deploying the Quests restore branch:**
-
-| Migration | Required for |
-|-----------|-------------|
-| `003_quest_projects_schema.sql` | Isolated `quests` schema for the Quests demo — creates `quest_projects.projects`, `quest_projects.chat_sessions`, `quest_projects.chat_messages`, `quest_projects.project_files` (plus lookup indexes) |
-
-Fully additive and isolated: every table lives in the dedicated `quests` schema, never
-`public`. There are deliberately **no cross-schema foreign keys into `public`** — `student_id`,
-`quest_id`, `subject_id`, and `theme_id` are stored as bare columns, so this migration adds zero
-constraints onto the Tutors learning system. `DROP SCHEMA quest_projects CASCADE` leaves the tutor
-tables in `public` byte-for-byte unaffected. All statements are `IF NOT EXISTS`, so re-running is
-safe/idempotent. Apply with:
-
-```bash
-docker exec -i zingbee-ultra-db-1 psql -U postgres -d zingbee-ultra \
-  -v ON_ERROR_STOP=1 -f - < db/migrations/003_quest_projects_schema.sql
-```
-
----
-
-## scope_key Naming Convention (M-10)
+## Scope keys
 
 The `prompt_overrides` table uses a `(scope_type, scope_key)` pair to target overrides.
 Valid scope types and their expected `scope_key` values:
